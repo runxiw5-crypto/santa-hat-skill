@@ -1,0 +1,60 @@
+:root{--green:#123f35;--red:#b52d35;--paper:#fff9ed;--gold:#e9b961;--muted:#51665e;--line:#dcdcd0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;width:min(1040px,92%);font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--green);background-color:var(--green);background-image:radial-gradient(circle at 18px 24px,#fff9ed38 1px,transparent 1.8px),radial-gradient(circle at 64px 98px,#fff9ed26 1.5px,transparent 2px);background-size:119px 139px,173px 161px}
+::selection{background:var(--gold);color:var(--green)}
+svg{height:1.15em;width:1.15em;stroke-width:1.8;flex:none}
+button,select,a{color:inherit;font:inherit;cursor:pointer;transition:background .15s,filter .15s}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:none;border:0;padding:0;min-height:36px;border-radius:10px}
+button:hover,a:hover{filter:brightness(1.14);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #e19616;outline-offset:3px}
+button:disabled{opacity:.55;cursor:progress}
+header,footer{color:var(--paper);padding:0 8px}
+header{height:clamp(80px,13vh,128px)}
+.brand{font-size:21px;font-weight:bold;letter-spacing:.08em}
+.brand svg{color:var(--gold);width:30px;height:30px}
+#share{font-size:14px;border:1px solid #fff9ed60;border-radius:24px;padding:0 16px}
+main{padding:24px;display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:32px;background:var(--paper);border-radius:28px;box-shadow:0 16px 40px #041e1933}
+.photo,.panel{min-width:0}
+#stage{border-radius:16px;overflow:hidden;aspect-ratio:1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#e3e5da}
+canvas{max-width:100%;max-height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline-offset:-4px}
+#badge{position:absolute;left:16px;top:16px;color:white;font-size:13px;background:#153a33cb;border:1px solid #ffffff55;border-radius:24px;padding:4px 12px;pointer-events:none}
+.caption,.privacy,#status{font-size:14px;color:var(--muted)}
+.caption{padding:8px 4px 0}
+.panel{padding:16px 24px 16px 8px}
+.kicker{font:italic bold 23px/1.2 Georgia,serif;color:var(--red)}
+h1{font:900 clamp(26px,3.4vw,40px)/1.35 "Songti SC","STSong","SimSun",serif;margin:8px 0 28px;letter-spacing:.01em}
+h1 span{color:var(--red)}
+.action{min-height:52px;width:100%;font-size:17px;gap:10px;color:white;background:var(--red);border-radius:14px;font-weight:600}
+#save{background:var(--green)}
+#status{margin:10px 0 0;min-height:22px}
+.tools{margin:24px 0 32px;padding-top:24px;border-top:1px dashed #b7bdaf}
+.tools button,select{font-size:14px;border:1px solid #c6cbbf;padding:0 12px}
+.tools button:hover,select:hover{background:#efeada;filter:none;text-decoration:none}
+#multiple{display:flex;justify-content:space-between;margin-top:12px}
+label{display:grid;grid-template-columns:36px 1fr 54px;gap:12px;margin-top:16px;font-size:15px;align-items:center}
+input[type=range]{width:100%;height:28px;accent-color:var(--red);cursor:pointer;margin:0}
+output{font:16px Georgia,serif;text-align:right;font-variant-numeric:tabular-nums}
+.privacy{margin-top:12px;font-size:13px}
+footer{height:64px;font:14px Georgia,"Microsoft YaHei",sans-serif;color:#c7ded3}
+a{text-decoration:none}
+dialog{border:0;border-radius:20px;background:var(--paper);max-width:min(90%,480px);text-align:center;color:var(--green)}
+dialog::backdrop{background:#091e1bd9}
+dialog img{max-width:100%;max-height:62vh}
+#close{width:100%;background:var(--green);color:white}
+body.dragging #stage{outline:4px dashed var(--gold);outline-offset:4px}
+@media(max-width:920px){
+ main{gap:24px;padding:16px}.panel{padding:12px 8px 12px 0}.tools{margin:16px 0;padding-top:16px}.tools button{padding:0 8px}
+}
+@media(max-width:760px){
+ body{width:min(100% - 24px,510px)}header{height:64px}.brand{font-size:17px}.brand svg{width:24px;height:24px}
+ #share{font-size:13px;padding:0 12px}main{display:flex;flex-direction:column;gap:0;border-radius:20px;padding:12px}
+ .panel{display:contents}.kicker{display:none}h1{order:-2;font-size:24px;margin:4px 0 12px}
+ .photo{width:100%}#stage{width:min(100%,46svh);margin:auto}.caption{padding:2px 4px 6px;font-size:13px}
+ .action{min-height:44px;font-size:16px;border-radius:12px}#status{font-size:13px;margin-top:6px}
+ .tools{width:100%;padding:12px 4px 0;margin:8px 0 12px}label{margin-top:8px}.privacy{margin:8px auto 2px}
+ footer{font-size:12px;height:48px}#badge{left:10px;top:10px;font-size:12px}
+}
+@media(max-width:360px){.row strong{font-size:14px}.tools button{font-size:12px}#stage{width:min(100%,37svh)}}

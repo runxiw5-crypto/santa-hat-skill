@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f35">
+<meta name="description" content="给头像戴上一顶毛绒圣诞帽。选图自动试戴，拖动调位置，原尺寸保存。照片只在浏览器内处理。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>圣诞帽头像 · 冬日照相馆</title>
+<link rel="icon" href="skills/santa-hat/assets/hat.png">
+<link rel="stylesheet" href="utilities.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="vendor/pico.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header class="flex items-center justify-between">
+  <div class="brand flex items-center gap-2"><svg aria-hidden="true" class="lucide lucide-snowflake" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="2" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="22" /> <path d="m20 16-4-4 4-4" /> <path d="m4 8 4 4-4 4" /> <path d="m16 4-4 4-4-4" /> <path d="m8 20 4-4 4 4" /> </svg> 冬日照相馆</div>
+  <button id="share" class="flex items-center gap-2"><svg aria-hidden="true" class="lucide lucide-link" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </svg> 分享工具</button>
+</header>
+<main>
+  <section class="photo" aria-label="头像预览">
+    <div id="stage" class="relative grid place-items-center">
+      <canvas tabindex="0" aria-label="拖动帽子或使用方向键移动" width="800" height="800"></canvas>
+      <span id="badge">示例头像</span>
+    </div>
+    <div class="caption flex items-center justify-between">
+      <span class="flex items-center gap-2"><svg aria-hidden="true" class="lucide lucide-move" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v20" /> <path d="m15 19-3 3-3-3" /> <path d="m19 9 3 3-3 3" /> <path d="M2 12h20" /> <path d="m5 9-3 3 3 3" /> <path d="m9 5 3-3 3 3" /> </svg> 拖动帽子调整位置</span>
+      <button id="reset"><svg aria-hidden="true" class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg> 还原</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="kicker flex items-center gap-2"><svg aria-hidden="true" class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg> Merry Christmas</div>
+    <h1>给头像戴上<span>圣诞帽</span></h1>
+    <input hidden type="file" id="input" accept="image/jpeg,image/png,image/webp">
+    <button id="pick" class="action"><svg aria-hidden="true" class="lucide lucide-image-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 5h6" /> <path d="M19 2v6" /> <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> <circle cx="9" cy="9" r="2" /> </svg> <span>选择照片</span></button>
+    <p id="status" class="text-center" role="status">也可以直接拖入或粘贴图片</p>
+    <div class="tools">
+      <div class="row flex items-center justify-between">
+        <strong>调节帽子</strong>
+        <div class="flex gap-2">
+          <button id="mirror"><svg aria-hidden="true" class="lucide lucide-flip-horizontal-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m3 7 5 5-5 5V7" /> <path d="m21 7-5 5 5 5V7" /> <path d="M12 20v2" /> <path d="M12 14v2" /> <path d="M12 8v2" /> <path d="M12 2v2" /> </svg> 镜像</button>
+          <button id="add"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> 加一顶</button>
+        </div>
+      </div>
+      <div id="multiple" hidden>
+        <select id="which" aria-label="选择要调整的帽子"></select>
+        <button id="remove"><svg aria-hidden="true" class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /> </svg> 移除这顶</button>
+      </div>
+      <label for="size">大小<input type="range" id="size" min="2" max="125" step="0.1"><output id="scale"></output></label>
+      <label for="angle">角度<input type="range" id="angle" min="-180" max="180"><output id="turn"></output></label>
+    </div>
+    <button id="save" class="action" disabled><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /> </svg> 保存头像</button>
+    <div class="privacy flex items-center justify-center gap-2"><svg aria-hidden="true" class="lucide lucide-lock-keyhole" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </svg> 照片只在本机处理，不会上传</div>
+  </section>
+</main>
+<footer class="flex items-center justify-between">
+  <span id="format">PNG · 原尺寸</span>
+  <a href="https://github.com/runxiw5-crypto/santa-hat-skill" target="_blank" rel="noopener" class="flex items-center gap-2">GitHub / Codex Skill <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+</footer>
+<dialog>
+  <img alt="已合成的圣诞头像">
+  <p>长按图片保存到相册</p>
+  <button id="close">完成</button>
+</dialog>
+</body>
+</html>

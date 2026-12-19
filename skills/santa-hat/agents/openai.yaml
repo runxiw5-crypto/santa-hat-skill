@@ -1,0 +1,4 @@
+interface:
+  display_name: "圣诞帽头像"
+  short_description: "给真人、动漫或宠物头像戴上绒毛圣诞帽，保留原画幅并返回成图"
+  default_prompt: "用 $santa-hat 给我上传的每张照片自动戴上圣诞帽，直接发回成图。"
